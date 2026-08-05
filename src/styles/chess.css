@@ -20,6 +20,7 @@
   --fcm-selected: #f1cf72;
   --fcm-legal: #7ca05c;
   --fcm-shadow: rgba(0, 0, 0, 0.48);
+
   color: var(--fcm-text) !important;
 }
 
@@ -136,21 +137,33 @@
 }
 
 .fcm-checkbox-line {
-  display: flex !important;
-  align-items: center;
-  gap: 8px;
-  margin: 4px 0 0;
+  display: inline-flex !important;
+  width: auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  margin: 4px 0 0 !important;
   color: var(--fcm-text-strong) !important;
   font-weight: 700;
+  line-height: 18px !important;
 }
 
 .fcm-checkbox-line input[type="checkbox"] {
-  width: 16px !important;
-  height: 16px !important;
-  min-height: 16px;
-  margin: 0;
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 3px !important;
   accent-color: var(--fcm-accent);
-  box-shadow: none;
+  box-shadow: none !important;
+  vertical-align: middle !important;
 }
 
 .fcm-fen-actions {
@@ -278,16 +291,21 @@
 
 .fcm-board-layout {
   display: grid;
-  grid-template-columns: minmax(430px, 1fr) minmax(260px, 310px);
-  gap: 16px;
+  grid-template-columns: minmax(460px, 1fr) minmax(340px, 400px);
+  gap: 14px;
   height: 100%;
   overflow: hidden;
 }
 
 .fcm-board-zone {
   min-width: 0;
+  min-height: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, auto) auto;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  container-type: size;
 }
 
 .fcm-board-header {
@@ -304,11 +322,12 @@
   grid-template-columns: repeat(8, minmax(42px, 1fr));
   grid-template-rows: repeat(8, minmax(42px, 1fr));
   aspect-ratio: 1 / 1;
-  width: min(100%, calc(100vh - 180px));
-  max-width: 660px;
+  width: 100%;
+  width: min(100%, 100cqh);
+  max-width: 620px;
   align-self: start;
   justify-self: center;
-  border: 8px solid #2a2118;
+  border: 7px solid #2a2118;
   border-radius: 10px;
   overflow: hidden;
   background: #2a2118;
@@ -380,19 +399,13 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 100%;
+  width: 92%;
+  height: 92%;
   font-family: "DejaVu Sans", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", serif;
-  font-size: clamp(32px, 8.2vmin, 60px);
-  line-height: 0.9;
+  font-size: clamp(32px, 7.2vmin, 60px) !important;
+  line-height: 1 !important;
   pointer-events: none;
-  transform: translateY(1px);
-}
-
-@supports (font-size: 1cqw) {
-  .fcm-piece {
-    font-size: 76cqw;
-  }
+  transform: none !important;
 }
 
 .fcm-square.has-white .fcm-piece {
@@ -428,11 +441,13 @@
 
 .fcm-side-panel {
   min-width: 0;
-  overflow: auto;
+  min-height: 0;
+  overflow: hidden;
   display: grid;
-  gap: 12px;
-  align-content: start;
-  padding-right: 2px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  align-content: stretch;
+  padding-right: 0;
 }
 
 .fcm-panel-block {
@@ -499,9 +514,11 @@
 }
 
 .fcm-promotion-pieces button {
+  display: inline-grid !important;
+  place-items: center !important;
   min-height: 58px;
-  font-size: 34px;
   padding: 10px;
+  font-size: 34px;
 }
 
 @media (max-width: 840px) {
@@ -542,46 +559,28 @@
   --fcm-light-square-hover: #d3c9b2;
 }
 
-.fbl-chess-minigame .fcm-square.is-last-from,
-.fbl-chess-minigame .fcm-square.is-last-to {
-  box-shadow: inset 0 0 0 999px rgba(233, 194, 84, 0.22), inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-}
-
 .fbl-chess-minigame .fcm-square.is-check-king {
   box-shadow: inset 0 0 0 999px rgba(172, 54, 43, 0.36), inset 0 0 0 4px rgba(255, 230, 190, 0.48);
-}
-
-.fbl-chess-minigame .fcm-square.is-selected {
-  outline: 4px solid var(--fcm-selected);
-  outline-offset: -4px;
-}
-
-@supports (font-size: 1cqw) {
-  .fcm-piece {
-    font-size: 88cqw;
-  }
-}
-
-.fcm-piece {
-  font-size: clamp(40px, 9.8vmin, 72px);
 }
 
 .fcm-drag-piece {
   position: fixed;
   z-index: 100000;
   pointer-events: none;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  margin-left: -32px;
-  margin-top: -32px;
-  font-family: "DejaVu Sans", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", serif;
-  font-size: 58px;
-  line-height: 1;
-  color: #fff4dc;
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 72px !important;
+  height: 72px !important;
+  margin-left: -36px !important;
+  margin-top: -36px !important;
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+  font-size: 64px !important;
+  line-height: 1 !important;
+  color: #11100e;
   text-shadow: 0 3px 3px rgba(0, 0, 0, 0.9), 0 0 5px rgba(0, 0, 0, 0.55);
   filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45));
+  overflow: hidden !important;
 }
 
 .fcm-captures-block {
@@ -771,13 +770,6 @@
   text-shadow: 0 0 8px rgba(241, 207, 114, 0.24);
 }
 
-@media (max-width: 620px) {
-  .fcm-inline-fields,
-  .fcm-clock-panel {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Компактные контролы в шапке окна. */
 .application.fbl-chess-minigame .window-header button:not(.fcm-square),
 .window-app.fbl-chess-minigame .window-header button:not(.fcm-square),
@@ -822,69 +814,10 @@
 }
 
 /* Часы в правой колонке, одна строка. */
-.fcm-side-panel > .fcm-clock-panel {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 8px 10px;
-  align-items: center;
-  margin: 0;
-  padding: 10px 12px;
-}
-
-.fcm-side-panel > .fcm-clock-panel h3 {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.fcm-clock-line {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 7px;
-  white-space: nowrap;
-}
-
-.fcm-clock-panel .fcm-clock {
-  min-width: 0;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  padding: 3px 6px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: transparent;
-}
-
 .fcm-clock-panel .fcm-clock.is-active {
   border-color: rgba(241, 207, 114, 0.76);
   background: rgba(89, 66, 34, 0.54);
   box-shadow: inset 0 0 0 1px rgba(255, 238, 197, 0.10), 0 0 12px rgba(232, 188, 78, 0.12);
-}
-
-.fcm-clock-panel .fcm-clock-label {
-  display: inline;
-  margin: 0;
-  font-size: 11px;
-  line-height: 1;
-}
-
-.fcm-clock-panel .fcm-clock strong {
-  display: inline;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.fcm-clock-separator {
-  color: var(--fcm-muted) !important;
-  opacity: 0.72;
-}
-
-.fcm-clock-line small {
-  color: var(--fcm-muted) !important;
-  font-size: 11px;
-  line-height: 1;
 }
 
 .fcm-clock-note {
@@ -915,21 +848,6 @@
   display: inline-grid;
   place-items: center;
   padding: 0;
-}
-
-.fcm-history-list {
-  display: grid;
-  gap: 2px;
-}
-
-.fcm-history-row {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
-  gap: 7px;
-  align-items: start;
-  padding: 5px 6px;
-  border-radius: 7px;
-  border-top: 1px solid rgba(255, 238, 197, 0.055);
 }
 
 .fcm-history-row:first-child {
@@ -990,44 +908,29 @@
   font-style: italic;
 }
 
-@media (max-width: 620px) {
-  .fcm-side-panel > .fcm-clock-panel {
-    grid-template-columns: 1fr;
-  }
-
-  .fcm-clock-line {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
-}
-
 /* Верхняя часть окна, компактные часы и нормальный крестик. */
-.fcm-board-layout {
-  grid-template-columns: minmax(430px, 1fr) minmax(320px, 380px);
-  gap: 14px;
-}
-
-.fcm-board-zone {
-  grid-template-rows: auto minmax(0, 1fr);
-  align-content: start;
-}
-
 .fcm-board-status {
-  margin: 0 0 8px;
+  justify-self: stretch;
+  min-height: 1.2em;
+  margin: 0 0 2px;
+  padding: 0 2px;
   color: var(--fcm-muted) !important;
   font-size: 16px;
   line-height: 1.2;
-  min-height: 1.2em;
 }
 
 .fcm-side-panel > .fcm-clock-panel {
   display: block;
+  margin: 0;
   padding: 8px 10px;
   overflow: hidden;
 }
 
 .fcm-side-panel > .fcm-clock-panel h3 {
   display: none !important;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1;
 }
 
 .fcm-clock-line {
@@ -1049,27 +952,39 @@
   gap: 4px;
   padding: 3px 5px;
   overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
 }
 
 .fcm-clock-panel .fcm-clock-label {
   flex: 0 0 auto;
+  display: inline;
+  margin: 0;
   font-size: 10px;
+  line-height: 1;
 }
 
 .fcm-clock-panel .fcm-clock strong {
   flex: 0 0 auto;
+  display: inline;
   font-size: 18px;
+  line-height: 1;
   letter-spacing: 0.02em;
 }
 
 .fcm-clock-separator {
   display: none !important;
+  color: var(--fcm-muted) !important;
+  opacity: 0.72;
 }
 
 .fcm-clock-line small {
   flex: 0 0 auto;
-  font-size: 10px;
   margin-left: 0;
+  color: var(--fcm-muted) !important;
+  font-size: 10px;
+  line-height: 1;
 }
 
 .application.fbl-chess-minigame .window-header :is(button, a).fcm-window-close,
@@ -1119,65 +1034,7 @@
   pointer-events: none;
 }
 
-@media (max-width: 900px) {
-  .fcm-board-layout {
-    grid-template-columns: 1fr;
-    overflow: auto;
-  }
-
-  .fcm-clock-line {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    overflow: visible;
-  }
-}
-
 /* Компоновка партии. */
-.fcm-board-layout {
-  grid-template-columns: minmax(460px, 1fr) minmax(340px, 400px);
-  gap: 14px;
-  overflow: hidden;
-}
-
-.fcm-board-zone {
-  min-height: 0;
-  display: grid;
-  grid-template-rows: auto auto minmax(0, auto) auto;
-  align-content: start;
-  justify-items: center;
-  gap: 6px;
-}
-
-.fcm-board-status {
-  justify-self: stretch;
-  margin: 0 0 2px;
-  padding: 0 2px;
-}
-
-.fcm-board {
-  width: min(100%, calc(100vh - 230px));
-  max-width: 620px;
-  border-width: 7px;
-}
-
-.fcm-piece {
-  font-size: clamp(32px, 7.2vmin, 60px) !important;
-  line-height: 1 !important;
-  transform: none !important;
-  width: 92%;
-  height: 92%;
-}
-
-@supports (font-size: 1cqw) {
-  .fcm-piece {
-    font-size: 72cqw !important;
-  }
-}
-
-.fcm-drag-piece {
-  font-size: 52px;
-}
-
 .fcm-board-captures {
   width: min(100%, 620px);
   min-height: 28px;
@@ -1213,18 +1070,6 @@
   gap: 2px 4px;
 }
 
-.fcm-board-captures-list b {
-  display: inline-grid;
-  place-items: center;
-  min-width: 18px;
-  height: 20px;
-  font-family: "DejaVu Sans", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", serif;
-  font-size: 19px;
-  line-height: 1;
-  color: var(--fcm-text-strong) !important;
-  text-shadow: 0 1px 2px #000;
-}
-
 .fcm-board-captures.is-black-side {
   justify-self: start;
 }
@@ -1233,22 +1078,13 @@
   justify-self: end;
 }
 
-.fcm-side-panel {
-  min-height: 0;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 10px;
-  align-content: stretch;
-  padding-right: 0;
-}
-
 .fcm-side-scroll {
+  display: grid;
+  grid-auto-rows: max-content !important;
   min-height: 0;
   overflow: auto;
-  display: grid;
   gap: 12px;
-  align-content: start;
+  align-content: start !important;
   padding-right: 2px;
 }
 
@@ -1384,6 +1220,12 @@
     overflow: auto;
   }
 
+  .fcm-clock-line {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
   .fcm-board {
     width: min(100%, 620px);
   }
@@ -1435,33 +1277,6 @@
 }
 
 /* UI партии, Font Awesome фигуры и история. */
-.fcm-checkbox-line {
-  display: inline-flex !important;
-  width: auto !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 8px !important;
-  margin: 4px 0 0 !important;
-  line-height: 18px !important;
-}
-
-.fcm-checkbox-line input[type="checkbox"] {
-  appearance: checkbox !important;
-  -webkit-appearance: checkbox !important;
-  flex: 0 0 18px !important;
-  width: 18px !important;
-  min-width: 18px !important;
-  max-width: 18px !important;
-  height: 18px !important;
-  min-height: 18px !important;
-  max-height: 18px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border-radius: 3px !important;
-  box-shadow: none !important;
-  vertical-align: middle !important;
-}
-
 .fcm-checkbox-line span {
   display: inline-block !important;
   line-height: 18px !important;
@@ -1486,6 +1301,10 @@
 }
 
 @supports (font-size: 1cqw) {
+  .fcm-piece {
+    font-size: 72cqw !important;
+  }
+
   .fcm-piece.fa-solid {
     font-size: 90cqw !important;
   }
@@ -1501,19 +1320,6 @@
   text-shadow: 0 1px 0 rgba(250, 236, 198, 0.28), 0 0 2px rgba(250, 236, 198, 0.24) !important;
 }
 
-.fcm-drag-piece {
-  width: 72px !important;
-  height: 72px !important;
-  margin-left: -36px !important;
-  margin-top: -36px !important;
-  display: inline-grid !important;
-  place-items: center !important;
-  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
-  font-weight: 900 !important;
-  font-size: 64px !important;
-  line-height: 1 !important;
-}
-
 .fcm-drag-piece.has-white {
   color: #fff2d4 !important;
   text-shadow: 0 3px 3px rgba(0, 0, 0, 0.92), 0 0 6px rgba(0, 0, 0, 0.7) !important;
@@ -1522,14 +1328,6 @@
 .fcm-drag-piece.has-black {
   color: #11100e !important;
   text-shadow: 0 1px 0 rgba(250, 236, 198, 0.35), 0 0 3px rgba(250, 236, 198, 0.28), 0 8px 10px rgba(0, 0, 0, 0.55) !important;
-}
-
-.fcm-board-captures-list b {
-  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
-  font-weight: 900 !important;
-  font-size: 15px !important;
-  min-width: 16px !important;
-  height: 18px !important;
 }
 
 .fcm-board-captures-list b.has-white {
@@ -1559,20 +1357,26 @@
 }
 
 .fcm-history-list {
+  display: flex !important;
+  flex-direction: column !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
   overflow: visible !important;
-  display: flex !important;
-  flex-direction: column !important;
   gap: 2px !important;
 }
 
 .fcm-history-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) !important;
+  flex: 0 0 auto !important;
   width: 100% !important;
   min-height: 0 !important;
-  flex: 0 0 auto !important;
-  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 7px;
+  align-items: start;
+  padding: 5px 6px;
+  border-top: 1px solid rgba(255, 238, 197, 0.055);
+  border-radius: 7px;
 }
 
 .fcm-history-move strong,
@@ -1594,11 +1398,6 @@
   font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.fcm-side-scroll {
-  align-content: start !important;
-  grid-auto-rows: max-content !important;
-}
-
 /* Inline Font Awesome SVG chess pieces. The Foundry font subset can miss chess glyphs, so board pieces must not depend on CSS icon classes. */
 .fbl-chess-minigame .fcm-square .fcm-piece,
 .fbl-chess-minigame .fcm-piece.fcm-piece-svg {
@@ -1611,7 +1410,7 @@
   max-height: 90% !important;
   margin: 0 auto !important;
   padding: 0 !important;
-  fill: currentColor !important;
+  fill: currentcolor !important;
   stroke: none !important;
   overflow: visible !important;
   pointer-events: none !important;
@@ -1620,7 +1419,7 @@
 
 .fbl-chess-minigame .fcm-square .fcm-piece path,
 .fbl-chess-minigame .fcm-piece.fcm-piece-svg path {
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fbl-chess-minigame .fcm-square.has-white .fcm-piece {
@@ -1633,21 +1432,17 @@
   filter: drop-shadow(0 1px 0 rgba(250, 236, 198, 0.34)) drop-shadow(0 0 2px rgba(250, 236, 198, 0.26)) !important;
 }
 
-.fcm-drag-piece {
-  color: #11100e;
-}
-
 .fcm-drag-piece .fcm-drag-piece-svg {
   display: block !important;
   width: 72px !important;
   height: 72px !important;
-  fill: currentColor !important;
+  fill: currentcolor !important;
   overflow: visible !important;
   pointer-events: none !important;
 }
 
 .fcm-drag-piece .fcm-drag-piece-svg path {
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fcm-drag-piece.has-white .fcm-drag-piece-svg {
@@ -1667,19 +1462,23 @@
   min-width: 18px !important;
   height: 18px !important;
   color: var(--fcm-text-strong) !important;
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
   line-height: 1 !important;
+  text-shadow: 0 1px 2px #000;
 }
 
 .fcm-captured-piece-svg {
   display: block !important;
   width: 16px !important;
   height: 16px !important;
-  fill: currentColor !important;
+  fill: currentcolor !important;
   overflow: visible !important;
 }
 
 .fcm-captured-piece-svg path {
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fcm-board-captures-list b.has-white .fcm-captured-piece-svg,
@@ -1694,21 +1493,16 @@
   filter: drop-shadow(0 1px 0 rgba(250, 236, 198, 0.34)) !important;
 }
 
-.fcm-promotion-pieces button {
-  display: inline-grid !important;
-  place-items: center !important;
-}
-
 .fcm-promotion-piece-svg {
   display: block !important;
   width: 44px !important;
   height: 44px !important;
-  fill: currentColor !important;
+  fill: currentcolor !important;
   overflow: visible !important;
 }
 
 .fcm-promotion-piece-svg path {
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fcm-promotion-piece-svg.has-white {
@@ -1736,36 +1530,13 @@
   transform: none !important;
 }
 
-.fbl-chess-minigame .fcm-square .fcm-piece-art-board {
-  width: 90% !important;
-  height: 90% !important;
-  max-width: 90% !important;
-  max-height: 90% !important;
-}
-
-.fbl-chess-minigame .fcm-piece-art .fcm-piece-svg,
-.fbl-chess-minigame .fcm-piece-art .fcm-piece-image {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  overflow: hidden !important;
-  transform: none !important;
-  pointer-events: none !important;
-}
-
 .fbl-chess-minigame .fcm-piece-art .fcm-piece-svg {
-  fill: currentColor !important;
+  fill: currentcolor !important;
   stroke: none !important;
 }
 
 .fbl-chess-minigame .fcm-piece-art .fcm-piece-svg path {
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fbl-chess-minigame .fcm-square.has-white .fcm-piece-art {
@@ -1784,18 +1555,6 @@
   filter: drop-shadow(0 1px 0 rgba(250, 236, 198, 0.32)) drop-shadow(0 0 1px rgba(250, 236, 198, 0.22)) !important;
 }
 
-.fbl-chess-minigame .fcm-square.is-legal.has-white::after,
-.fbl-chess-minigame .fcm-square.is-legal.has-black::after {
-  width: 74%;
-  height: 74%;
-  background: transparent;
-  border: 4px solid rgba(83, 120, 58, 0.68);
-}
-
-.fcm-drag-piece {
-  overflow: hidden !important;
-}
-
 .fcm-drag-piece .fcm-piece-art-drag {
   width: 90% !important;
   height: 90% !important;
@@ -1810,7 +1569,7 @@
   height: 100% !important;
   object-fit: contain !important;
   object-position: center center !important;
-  fill: currentColor !important;
+  fill: currentcolor !important;
   overflow: hidden !important;
 }
 
@@ -1827,7 +1586,7 @@
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fcm-promotion-pieces .fcm-piece-art-promotion {
@@ -1844,7 +1603,7 @@
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fcm-piece-image-grid {
@@ -1887,7 +1646,7 @@
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fcm-piece-image-row label {
@@ -1968,23 +1727,34 @@
   block-size: 90% !important;
   width: 90% !important;
   height: 90% !important;
+  max-width: 90% !important;
+  max-height: 90% !important;
   aspect-ratio: 1 / 1 !important;
   contain: size layout paint !important;
 }
 
 .fbl-chess-minigame .fcm-piece-art .fcm-piece-svg,
 .fbl-chess-minigame .fcm-piece-art .fcm-piece-image {
+  display: block !important;
   inline-size: 100% !important;
   block-size: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
   aspect-ratio: 1 / 1 !important;
   overflow: hidden !important;
   object-fit: contain !important;
   object-position: center !important;
+  transform: none !important;
+  pointer-events: none !important;
 }
 
 .fbl-chess-minigame .fcm-piece-art .fcm-piece-svg g,
 .fbl-chess-minigame .fcm-piece-art .fcm-piece-svg path {
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 /* Captured black pieces need a readable light outline on the dark window background. */
@@ -2177,8 +1947,7 @@
   fill: rgba(255, 176, 35, 0.78);
 }
 
-.fcm-analysis-arrows line.is-preview + marker path,
-.fcm-analysis-arrows marker path.is-preview {
+#fcm-arrow-head-preview path {
   fill: rgba(255, 199, 65, 0.56);
 }
 
@@ -2302,7 +2071,7 @@
 
 .fcm-piece-move-animation .fcm-piece-svg g,
 .fcm-piece-move-animation .fcm-piece-svg path {
-  fill: currentColor !important;
+  fill: currentcolor !important;
 }
 
 .fcm-piece-move-animation.has-white .fcm-piece-art {
@@ -2390,6 +2159,16 @@
 }
 
 @media (max-width: 620px) {
+  .fcm-inline-fields,
+  .fcm-clock-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .fcm-clock-line {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
   .fbl-chess-minigame.chess-create .fcm-slot-config,
   .fbl-chess-minigame.chess-create .fcm-ai-config {
     grid-template-columns: 1fr;
@@ -2411,7 +2190,7 @@
 .fbl-chess-minigame button:focus-visible,
 .fbl-chess-minigame input:focus-visible,
 .fbl-chess-minigame select:focus-visible {
-  outline: 2px solid currentColor !important;
+  outline: 2px solid currentcolor !important;
   outline-offset: 2px !important;
 }
 

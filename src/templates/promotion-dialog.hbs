@@ -1,8 +1,8 @@
 <section class="fcm-promotion-panel">
-  <p>Выберите фигуру.</p>
+  <p>{{localize "FCM.Promotion.Choose"}}</p>
   <div class="fcm-promotion-pieces">
     {{#each pieces}}
-      <button type="button" data-promotion="{{piece}}" title="{{piece}}">{{{svg}}}</button>
+      <button type="button" data-promotion="{{piece}}" title="{{label}}" aria-label="{{label}}">{{{svg}}}</button>
     {{/each}}
   </div>
 </section>

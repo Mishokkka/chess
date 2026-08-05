@@ -1,4 +1,4 @@
-/* fbl-chess-minigame v1.1.0 | bundles js-chess-engine MIT */
+/* fbl-chess-minigame v1.1.1 | bundles js-chess-engine MIT */
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -4018,18 +4018,18 @@ var ChessAppRegistry = class {
 // src/ui/ChessPieceSvg.js
 var PIECE_IMAGE_CODES = Object.freeze(["K", "Q", "R", "B", "N", "P", "k", "q", "r", "b", "n", "p"]);
 var PIECE_IMAGE_LABELS = Object.freeze({
-  K: "\u0411\u0435\u043B\u044B\u0439 \u043A\u043E\u0440\u043E\u043B\u044C",
-  Q: "\u0411\u0435\u043B\u044B\u0439 \u0444\u0435\u0440\u0437\u044C",
-  R: "\u0411\u0435\u043B\u0430\u044F \u043B\u0430\u0434\u044C\u044F",
-  B: "\u0411\u0435\u043B\u044B\u0439 \u0441\u043B\u043E\u043D",
-  N: "\u0411\u0435\u043B\u044B\u0439 \u043A\u043E\u043D\u044C",
-  P: "\u0411\u0435\u043B\u0430\u044F \u043F\u0435\u0448\u043A\u0430",
-  k: "\u0427\u0451\u0440\u043D\u044B\u0439 \u043A\u043E\u0440\u043E\u043B\u044C",
-  q: "\u0427\u0451\u0440\u043D\u044B\u0439 \u0444\u0435\u0440\u0437\u044C",
-  r: "\u0427\u0451\u0440\u043D\u0430\u044F \u043B\u0430\u0434\u044C\u044F",
-  b: "\u0427\u0451\u0440\u043D\u044B\u0439 \u0441\u043B\u043E\u043D",
-  n: "\u0427\u0451\u0440\u043D\u044B\u0439 \u043A\u043E\u043D\u044C",
-  p: "\u0427\u0451\u0440\u043D\u0430\u044F \u043F\u0435\u0448\u043A\u0430"
+  K: "FCM.Piece.K",
+  Q: "FCM.Piece.Q",
+  R: "FCM.Piece.R",
+  B: "FCM.Piece.B",
+  N: "FCM.Piece.N",
+  P: "FCM.Piece.P",
+  k: "FCM.Piece.k",
+  q: "FCM.Piece.q",
+  r: "FCM.Piece.r",
+  b: "FCM.Piece.b",
+  n: "FCM.Piece.n",
+  p: "FCM.Piece.p"
 });
 var CHESS_SVG = Object.freeze({
   "fa-chess-king": {
@@ -4188,6 +4188,7 @@ var ChessPromotionDialog = class extends BaseApplication {
         const code = this.color === "black" ? piece.toLowerCase() : piece;
         return {
           piece,
+          label: pieceLabel(code),
           svg: chessPieceArt(code, icon(piece), { size: "promotion", images })
         };
       })
@@ -4273,6 +4274,21 @@ function notifyError(error) {
   console.error(`${MODULE_ID} |`, error);
   ui.notifications?.error(message);
 }
+function localizeText(key) {
+  const localized = game?.i18n?.localize?.(key);
+  return localized && localized !== key ? localized : key;
+}
+function formatText(key, data = {}) {
+  const localized = game?.i18n?.format?.(key, data);
+  return localized && localized !== key ? localized : localizeText(key);
+}
+function pieceLabel(piece) {
+  const key = PIECE_IMAGE_LABELS[piece];
+  return key ? localizeText(key) : String(piece ?? "");
+}
+function colorLabel(color) {
+  return localizeText(color === "black" ? "FCM.Common.Black" : "FCM.Common.White");
+}
 function randomId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
   return foundry.utils.randomID(16);
@@ -4282,7 +4298,7 @@ function now() {
 }
 function userName(userId) {
   if (!userId) return "\u2014";
-  if (userId === AI_USER_ID) return "\u041A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440";
+  if (userId === AI_USER_ID) return localizeText("FCM.Common.Computer");
   return game.users.get(userId)?.name ?? userId;
 }
 function playerName(chessGame, color) {
@@ -4380,7 +4396,7 @@ var ChessPieceImagesDialog = class extends BaseApplication {
     const images = getChessPieceImages();
     const rows = PIECE_IMAGE_CODES.map((piece) => ({
       piece,
-      label: PIECE_IMAGE_LABELS[piece] ?? piece,
+      label: pieceLabel(piece),
       path: images[piece] ?? "",
       preview: chessPieceArt(piece, this.#defaultIcon(piece), { size: "settings-preview", images })
     }));
@@ -4475,22 +4491,22 @@ var ChessPieceImagesDialog = class extends BaseApplication {
 
 // src/services/ChessSoundService.js
 var CHESS_SOUND_EVENTS = Object.freeze([
-  { key: "gameStart", label: "\u041D\u0430\u0447\u0430\u043B\u043E \u043F\u0430\u0440\u0442\u0438\u0438", defaultPath: `modules/${MODULE_ID}/assets/sounds/game-start.wav` },
-  { key: "move", label: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u0445\u043E\u0434", defaultPath: `modules/${MODULE_ID}/assets/sounds/move.wav` },
-  { key: "capture", label: "\u0412\u0437\u044F\u0442\u0438\u0435 \u0444\u0438\u0433\u0443\u0440\u044B", defaultPath: `modules/${MODULE_ID}/assets/sounds/capture.wav` },
-  { key: "castle", label: "\u0420\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0430", defaultPath: `modules/${MODULE_ID}/assets/sounds/castle.wav` },
-  { key: "promotion", label: "\u041F\u0440\u0435\u0432\u0440\u0430\u0449\u0435\u043D\u0438\u0435 \u043F\u0435\u0448\u043A\u0438", defaultPath: `modules/${MODULE_ID}/assets/sounds/promotion.wav` },
-  { key: "check", label: "\u0428\u0430\u0445", defaultPath: `modules/${MODULE_ID}/assets/sounds/check.wav` },
-  { key: "checkmate", label: "\u041C\u0430\u0442 / \u043A\u043E\u043D\u0435\u0446 \u043F\u0430\u0440\u0442\u0438\u0438", defaultPath: `modules/${MODULE_ID}/assets/sounds/checkmate.wav` },
-  { key: "drawOffer", label: "\u041F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043D\u0438\u0447\u044C\u0435\u0439", defaultPath: `modules/${MODULE_ID}/assets/sounds/draw-offer.wav` },
-  { key: "drawAccept", label: "\u041D\u0438\u0447\u044C\u044F \u043F\u0440\u0438\u043D\u044F\u0442\u0430", defaultPath: `modules/${MODULE_ID}/assets/sounds/draw-accept.wav` },
-  { key: "drawDecline", label: "\u041D\u0438\u0447\u044C\u044F \u043E\u0442\u043A\u043B\u043E\u043D\u0435\u043D\u0430", defaultPath: `modules/${MODULE_ID}/assets/sounds/draw-decline.wav` },
-  { key: "resign", label: "\u0421\u0434\u0430\u0447\u0430", defaultPath: `modules/${MODULE_ID}/assets/sounds/resign.wav` },
-  { key: "undo", label: "\u041E\u0442\u043C\u0435\u043D\u0430 \u0445\u043E\u0434\u0430", defaultPath: `modules/${MODULE_ID}/assets/sounds/undo.wav` },
-  { key: "fenRestore", label: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 FEN", defaultPath: `modules/${MODULE_ID}/assets/sounds/fen-restore.wav` },
-  { key: "clockPause", label: "\u041F\u0430\u0443\u0437\u0430 \u0447\u0430\u0441\u043E\u0432", defaultPath: `modules/${MODULE_ID}/assets/sounds/clock-pause.wav` },
-  { key: "clockResume", label: "\u0417\u0430\u043F\u0443\u0441\u043A \u0447\u0430\u0441\u043E\u0432", defaultPath: `modules/${MODULE_ID}/assets/sounds/clock-resume.wav` },
-  { key: "timeout", label: "\u0424\u043B\u0430\u0433 \u0432\u0440\u0435\u043C\u0435\u043D\u0438", defaultPath: `modules/${MODULE_ID}/assets/sounds/timeout.wav` }
+  { key: "gameStart", labelKey: "FCM.Sound.GameStart", defaultPath: `modules/${MODULE_ID}/assets/sounds/game-start.wav` },
+  { key: "move", labelKey: "FCM.Sound.Move", defaultPath: `modules/${MODULE_ID}/assets/sounds/move.wav` },
+  { key: "capture", labelKey: "FCM.Sound.Capture", defaultPath: `modules/${MODULE_ID}/assets/sounds/capture.wav` },
+  { key: "castle", labelKey: "FCM.Sound.Castle", defaultPath: `modules/${MODULE_ID}/assets/sounds/castle.wav` },
+  { key: "promotion", labelKey: "FCM.Sound.Promotion", defaultPath: `modules/${MODULE_ID}/assets/sounds/promotion.wav` },
+  { key: "check", labelKey: "FCM.Sound.Check", defaultPath: `modules/${MODULE_ID}/assets/sounds/check.wav` },
+  { key: "checkmate", labelKey: "FCM.Sound.Checkmate", defaultPath: `modules/${MODULE_ID}/assets/sounds/checkmate.wav` },
+  { key: "drawOffer", labelKey: "FCM.Sound.DrawOffer", defaultPath: `modules/${MODULE_ID}/assets/sounds/draw-offer.wav` },
+  { key: "drawAccept", labelKey: "FCM.Sound.DrawAccept", defaultPath: `modules/${MODULE_ID}/assets/sounds/draw-accept.wav` },
+  { key: "drawDecline", labelKey: "FCM.Sound.DrawDecline", defaultPath: `modules/${MODULE_ID}/assets/sounds/draw-decline.wav` },
+  { key: "resign", labelKey: "FCM.Sound.Resign", defaultPath: `modules/${MODULE_ID}/assets/sounds/resign.wav` },
+  { key: "undo", labelKey: "FCM.Sound.Undo", defaultPath: `modules/${MODULE_ID}/assets/sounds/undo.wav` },
+  { key: "fenRestore", labelKey: "FCM.Sound.FenRestore", defaultPath: `modules/${MODULE_ID}/assets/sounds/fen-restore.wav` },
+  { key: "clockPause", labelKey: "FCM.Sound.ClockPause", defaultPath: `modules/${MODULE_ID}/assets/sounds/clock-pause.wav` },
+  { key: "clockResume", labelKey: "FCM.Sound.ClockResume", defaultPath: `modules/${MODULE_ID}/assets/sounds/clock-resume.wav` },
+  { key: "timeout", labelKey: "FCM.Sound.Timeout", defaultPath: `modules/${MODULE_ID}/assets/sounds/timeout.wav` }
 ]);
 var EVENTS_BY_KEY = new Map(CHESS_SOUND_EVENTS.map((event) => [event.key, event]));
 var ChessSoundService = class {
@@ -4536,7 +4552,7 @@ var ChessSoundService = class {
       const entry = settings.events[event.key] ?? { enabled: true, path: "" };
       return {
         key: event.key,
-        label: event.label,
+        label: localizeText(event.labelKey),
         enabled: entry.enabled !== false,
         path: entry.path ?? "",
         defaultPath: event.defaultPath,
@@ -5448,8 +5464,8 @@ var ChessBoardRenderer = class {
           pieceSvg: piece ? chessPieceArt(piece, ChessEngineAdapter.pieceIcon(piece), { size: "board", images: pieceImages }) : "",
           selected: selectedSquare === square,
           classes,
-          title: piece ? `${square}: ${PIECE_IMAGE_LABELS[piece] ?? piece}` : `${square}: пустая клетка`,
-          ariaLabel: piece ? `${square}, ${PIECE_IMAGE_LABELS[piece] ?? piece}` : `${square}, пустая клетка`,
+          title: piece ? `${square}: ${pieceLabel(piece)}` : `${square}: ${localizeText("FCM.Board.EmptySquare")}`,
+          ariaLabel: piece ? `${square}, ${pieceLabel(piece)}` : `${square}, ${localizeText("FCM.Board.EmptySquare")}`,
           coordFile: rank === ranks[ranks.length - 1] ? file : "",
           coordRank: file === files[0] ? rank : ""
         });
@@ -5807,11 +5823,16 @@ var ChessGameRepository = class {
   static #ownership(chessGame) {
     const ownership = { default: chessGame.allowSpectators ? OWNERSHIP.OBSERVER : OWNERSHIP.NONE };
     for (const user of game.users.filter((candidate) => candidate.isGM)) ownership[user.id] = OWNERSHIP.OWNER;
-    for (const id of [chessGame.whiteUserId, chessGame.blackUserId, chessGame.createdByUserId, chessGame.ownerGmId]) {
-      if (id && id !== AI_USER_ID && game.users.get(id)) ownership[id] = OWNERSHIP.OWNER;
-    }
-    for (const id of chessGame.spectatorUserIds ?? []) {
-      if (id && id !== AI_USER_ID && game.users.get(id) && ownership[id] !== OWNERSHIP.OWNER) ownership[id] = OWNERSHIP.OBSERVER;
+    const visibleUserIds = new Set([
+      chessGame.whiteUserId,
+      chessGame.blackUserId,
+      chessGame.createdByUserId,
+      chessGame.ownerGmId,
+      ...(chessGame.spectatorUserIds ?? [])
+    ]);
+    for (const id of visibleUserIds) {
+      if (!id || id === AI_USER_ID || !game.users.get(id) || ownership[id] === OWNERSHIP.OWNER) continue;
+      ownership[id] = OWNERSHIP.OBSERVER;
     }
     return ownership;
   }
@@ -6214,6 +6235,10 @@ var ChessGameService = class {
       const revertedHistory = history.slice(0, undoIndex);
       const state = ChessEngineAdapter.status(anchor.fenBefore);
       const timestamp = now();
+      const restoredClock = anchor.clockBefore ?? chessGame.clock;
+      const clock = restoredClock?.paused
+        ? { ...restoredClock, startedAt: null, pausedAt: timestamp }
+        : ChessClockService.resetStart(restoredClock, timestamp);
       finalGame = {
         ...chessGame,
         status: GAME_STATUS.ACTIVE,
@@ -6226,7 +6251,7 @@ var ChessGameService = class {
         resultReason: null,
         resultText: null,
         drawOffer: null,
-        clock: anchor.clockBefore ?? ChessClockService.resetStart(chessGame.clock, timestamp),
+        clock,
         history: revertedHistory,
         revision: chessGame.revision + 1,
         updatedAt: timestamp
@@ -6257,7 +6282,7 @@ var ChessGameService = class {
       allowSpectators: chessGame.allowSpectators,
       whiteUserId: chessGame.whiteUserId,
       blackUserId: chessGame.blackUserId,
-      spectatorUserIds: [...chessGame.spectatorUserIds ?? []]
+      spectatorUserIds: [...(chessGame.spectatorUserIds ?? [])]
     };
     await ChessGameRepository.delete(payload.gameId);
     return { deleted: true, gameId: payload.gameId, audience };
@@ -6967,13 +6992,13 @@ var ChessBoardApp = class _ChessBoardApp extends BaseApplication {
       canPostChatCard: ChessPermissionService.canView(chessGame, game.user),
       canPauseClock: Boolean(game.user.isGM && chessGame.status === GAME_STATUS.ACTIVE && chessGame.clock?.enabled && !chessGame.clock?.paused),
       canResumeClock: Boolean(game.user.isGM && chessGame.status === GAME_STATUS.ACTIVE && chessGame.clock?.enabled && chessGame.clock?.paused),
-      authorityWarning: !game.user.isGM && !ChessSocketService.hasActiveGm() ? "\u041D\u0435\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0433\u043E \u0413\u041C-\u043A\u043B\u0438\u0435\u043D\u0442\u0430. \u0425\u043E\u0434 \u0431\u0443\u0434\u0435\u0442 \u043D\u0435\u0432\u043E\u0437\u043C\u043E\u0436\u0435\u043D, \u043F\u043E\u043A\u0430 \u0413\u041C \u043D\u0435 \u0437\u0430\u0439\u0434\u0451\u0442 \u0432 \u043C\u0438\u0440." : null,
+      authorityWarning: !game.user.isGM && !ChessSocketService.hasActiveGm() ? localizeText("FCM.Board.AuthorityWarning") : null,
       whiteName: playerName(chessGame, "white"),
       blackName: playerName(chessGame, "black"),
-      turnName: chessGame.turn === "white" ? "\u0411\u0435\u043B\u044B\u0435" : "\u0427\u0451\u0440\u043D\u044B\u0435",
+      turnName: colorLabel(chessGame.turn),
       statusText: this.#statusText(chessGame),
       modeText: this.#modeText(chessGame),
-      aiText: chessGame.aiColor ? `${playerName(chessGame, chessGame.aiColor)}, \u0443\u0440\u043E\u0432\u0435\u043D\u044C ${chessGame.aiLevel ?? 1}` : null,
+      aiText: chessGame.aiColor ? formatText("FCM.Board.AiLevel", { name: playerName(chessGame, chessGame.aiColor), level: chessGame.aiLevel ?? 1 }) : null,
       historyRows,
       captured,
       boardCaptures,
@@ -7224,7 +7249,7 @@ var ChessBoardApp = class _ChessBoardApp extends BaseApplication {
       canForward: active && index < max,
       canReturn: active,
       returnAttention: Boolean(active && this.reviewNeedsReturnAttention),
-      label: active ? `\u041F\u043E\u0437\u0438\u0446\u0438\u044F ${index}/${max}${moveText}` : `\u0422\u0435\u043A\u0443\u0449\u0430\u044F \u043F\u043E\u0437\u0438\u0446\u0438\u044F ${max}/${max}`,
+      label: active ? `${formatText("FCM.Board.ReviewPosition", { current: index, total: max })}${moveText}` : `${localizeText("FCM.Board.ReviewCurrent")} ${max}/${max}`,
       statusText: null
     };
   }
@@ -7332,14 +7357,14 @@ var ChessBoardApp = class _ChessBoardApp extends BaseApplication {
     const white = {
       color: "white",
       colorClass: "is-white-side",
-      label: "\u0411\u0435\u043B\u044B\u0435 \u0432\u0437\u044F\u043B\u0438:",
+      label: localizeText("FCM.Board.CapturedWhite"),
       pieces: captured.white.pieces,
       hasAny: captured.white.hasAny
     };
     const black = {
       color: "black",
       colorClass: "is-black-side",
-      label: "\u0427\u0451\u0440\u043D\u044B\u0435 \u0432\u0437\u044F\u043B\u0438:",
+      label: localizeText("FCM.Board.CapturedBlack"),
       pieces: captured.black.pieces,
       hasAny: captured.black.hasAny
     };
@@ -7794,7 +7819,7 @@ var ChessBoardApp = class _ChessBoardApp extends BaseApplication {
     const svg = board.querySelector("[data-analysis-arrows]");
     if (!svg) return;
     const arrows = this.#arrowContext(null);
-    const lines = arrows.map((arrow) => `<line class="${arrow.preview ? "is-preview" : ""}" x1="${arrow.x1}" y1="${arrow.y1}" x2="${arrow.x2}" y2="${arrow.y2}" marker-end="url(#fcm-arrow-head)"/>`).join("");
+    const lines = arrows.map((arrow) => `<line class="${arrow.preview ? "is-preview" : ""}" x1="${arrow.x1}" y1="${arrow.y1}" x2="${arrow.x2}" y2="${arrow.y2}" marker-end="url(#${arrow.preview ? "fcm-arrow-head-preview" : "fcm-arrow-head"})"/>`).join("");
     svg.querySelector("[data-arrow-lines]").innerHTML = lines;
   }
   #clearLocalPlans() {
@@ -8157,16 +8182,17 @@ var ChessBoardApp = class _ChessBoardApp extends BaseApplication {
     };
   }
   #modeText(chessGame) {
-    if (chessGame.mode === "player-vs-ai") return "\u0418\u0433\u0440\u043E\u043A \u043F\u0440\u043E\u0442\u0438\u0432 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430";
-    return "\u0418\u0433\u0440\u043E\u043A \u043F\u0440\u043E\u0442\u0438\u0432 \u0438\u0433\u0440\u043E\u043A\u0430";
+    if (chessGame.mode === "player-vs-ai") return localizeText("FCM.Board.ModePlayerAi");
+    return localizeText("FCM.Board.ModePlayerPlayer");
   }
   #statusText(chessGame) {
-    if (chessGame.status === GAME_STATUS.ARCHIVED) return "\u0410\u0440\u0445\u0438\u0432";
-    if (chessGame.status === GAME_STATUS.FINISHED) return chessGame.resultText || "\u041F\u0430\u0440\u0442\u0438\u044F \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0430.";
-    if (chessGame.checkMate) return "\u041C\u0430\u0442.";
-    if (chessGame.staleMate) return "\u041F\u0430\u0442.";
-    if (chessGame.check) return `\u0428\u0430\u0445. \u0425\u043E\u0434\u044F\u0442 ${chessGame.turn === "white" ? "\u0431\u0435\u043B\u044B\u0435" : "\u0447\u0451\u0440\u043D\u044B\u0435"}.`;
-    return `\u0425\u043E\u0434\u044F\u0442 ${chessGame.turn === "white" ? "\u0431\u0435\u043B\u044B\u0435" : "\u0447\u0451\u0440\u043D\u044B\u0435"}.`;
+    if (chessGame.status === GAME_STATUS.ARCHIVED) return localizeText("FCM.Board.StatusArchive");
+    if (chessGame.status === GAME_STATUS.FINISHED) return chessGame.resultText || localizeText("FCM.Board.StatusFinished");
+    if (chessGame.checkMate) return localizeText("FCM.Board.StatusCheckmate");
+    if (chessGame.staleMate) return localizeText("FCM.Board.StatusStalemate");
+    const color = colorLabel(chessGame.turn).toLocaleLowerCase(game.i18n.lang || undefined);
+    if (chessGame.check) return formatText("FCM.Board.StatusCheck", { color });
+    return formatText("FCM.Board.StatusTurn", { color });
   }
   #historyRows(chessGame) {
     const rows = [];
@@ -8278,14 +8304,14 @@ var ChessCreateGameDialog = class extends BaseApplication {
     this.submitting = false;
   }
   async _prepareContext(options) {
+    const otherUsers = game.users.filter((user) => user.id !== game.user.id);
+    const defaultBlack = otherUsers.find((user) => user.active && user.isGM) ?? otherUsers.find((user) => user.active) ?? otherUsers[0] ?? null;
     const users = game.users.map((user) => ({
       id: user.id,
-      name: `${user.name}${user.active ? "" : " \xB7 \u043E\u0444\u043B\u0430\u0439\u043D"}`,
+      name: `${user.name}${user.active ? "" : ` \xB7 ${localizeText("FCM.Common.Offline")}`}`,
       selectedWhite: user.id === game.user.id,
-      selectedBlack: user.isGM && user.id !== game.user.id
+      selectedBlack: user.id === defaultBlack?.id
     }));
-    const firstOther = users.find((user) => user.id !== game.user.id);
-    if (!users.some((user) => user.selectedBlack) && firstOther) firstOther.selectedBlack = true;
     const aiDelaySeconds = Math.max(0, Number(getSetting(SETTINGS.AI_DELAY_MS, 450)) || 0) / 1e3;
     return {
       users,
@@ -8294,14 +8320,19 @@ var ChessCreateGameDialog = class extends BaseApplication {
       defaultAiDelayMinSeconds: aiDelaySeconds.toFixed(1),
       defaultAiDelayMaxSeconds: aiDelaySeconds.toFixed(1),
       clockPresets: [
-        { value: CLOCK_PRESETS.NONE, label: "\u0411\u0435\u0437 \u0447\u0430\u0441\u043E\u0432", selected: true },
-        { value: CLOCK_PRESETS.RAPID_5, label: "5 \u043C\u0438\u043D\u0443\u0442" },
-        { value: CLOCK_PRESETS.RAPID_10, label: "10 \u043C\u0438\u043D\u0443\u0442" },
-        { value: CLOCK_PRESETS.RAPID_15_10, label: "15 \u043C\u0438\u043D\u0443\u0442 + 10 \u0441\u0435\u043A\u0443\u043D\u0434" },
-        { value: CLOCK_PRESETS.CLASSICAL_30, label: "30 \u043C\u0438\u043D\u0443\u0442" },
-        { value: CLOCK_PRESETS.CUSTOM, label: "\u0421\u0432\u043E\u0438 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043D\u0438\u0436\u0435" }
+        { value: CLOCK_PRESETS.NONE, label: localizeText("FCM.Create.ClockNone"), selected: true },
+        { value: CLOCK_PRESETS.RAPID_5, label: localizeText("FCM.Create.Clock5") },
+        { value: CLOCK_PRESETS.RAPID_10, label: localizeText("FCM.Create.Clock10") },
+        { value: CLOCK_PRESETS.RAPID_15_10, label: localizeText("FCM.Create.Clock15_10") },
+        { value: CLOCK_PRESETS.CLASSICAL_30, label: localizeText("FCM.Create.Clock30") },
+        { value: CLOCK_PRESETS.CUSTOM, label: localizeText("FCM.Create.ClockCustom") }
       ],
-      title: `\u0428\u0430\u0445\u043C\u0430\u0442\u044B: ${game.user.name}`,
+      title: formatText("FCM.Create.DefaultTitle", { name: game.user.name }),
+      whiteDisplayName: "",
+      blackDisplayName: "",
+      clockMinutes: 10,
+      clockIncrementSeconds: 0,
+      startFen: "",
       canCreate: ChessPermissionService.canOpenCreate(game.user),
       allowSpectatorsDefault: getSetting(SETTINGS.ALLOW_SPECTATORS_DEFAULT, true)
     };
@@ -8314,9 +8345,16 @@ var ChessCreateGameDialog = class extends BaseApplication {
     this.#syncClockFields();
   }
   #syncClockFields() {
-    const preset = this.element.querySelector('select[name="clockPreset"]')?.value ?? CLOCK_PRESETS.NONE;
+    const select = this.element.querySelector('select[name="clockPreset"]');
+    const preset = select?.value ?? CLOCK_PRESETS.NONE;
     const fields = this.element.querySelector(".fcm-clock-custom-fields");
-    if (fields) fields.hidden = preset !== CLOCK_PRESETS.CUSTOM;
+    if (!fields) return;
+    const isCustom = preset === CLOCK_PRESETS.CUSTOM;
+    fields.hidden = !isCustom;
+    const canCreate = !select?.disabled && !this.submitting;
+    for (const control of fields.querySelectorAll("input, select, textarea, button")) {
+      control.disabled = !isCustom || !canCreate;
+    }
   }
   async #submit(event) {
     event.preventDefault();
@@ -8384,7 +8422,7 @@ var ChessLobbyApp = class extends BaseApplication {
       ...chessGame,
       whiteName: playerName(chessGame, "white"),
       blackName: playerName(chessGame, "black"),
-      turnText: chessGame.turn === "white" ? "\u0411\u0435\u043B\u044B\u0435" : "\u0427\u0451\u0440\u043D\u044B\u0435",
+      turnText: colorLabel(chessGame.turn),
       statusText: this.#statusText(chessGame),
       modeText: chessGame.mode === "player-vs-ai" ? `AI ${chessGame.aiLevel ?? 1}` : "PvP",
       clockText: this.#clockText(chessGame),
@@ -8401,13 +8439,13 @@ var ChessLobbyApp = class extends BaseApplication {
       filter: this.filter,
       canCreate: ChessPermissionService.canOpenCreate(game.user),
       canImport: game.user.isGM,
-      authorityWarning: !game.user.isGM && !ChessSocketService.hasActiveGm() ? "\u041D\u0435\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0433\u043E \u0413\u041C-\u043A\u043B\u0438\u0435\u043D\u0442\u0430. \u041F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u043F\u0430\u0440\u0442\u0438\u0439 \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D, \u043D\u043E \u0445\u043E\u0434\u044B \u0438\u0433\u0440\u043E\u043A\u043E\u0432 \u043D\u0435 \u0431\u0443\u0434\u0443\u0442 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0430\u043D\u044B, \u043F\u043E\u043A\u0430 \u0413\u041C \u043D\u0435 \u0437\u0430\u0439\u0434\u0451\u0442 \u0432 \u043C\u0438\u0440." : null,
+      authorityWarning: !game.user.isGM && !ChessSocketService.hasActiveGm() ? localizeText("FCM.Lobby.AuthorityWarning") : null,
       filters: [
-        { key: "active", label: "\u0410\u043A\u0442\u0438\u0432\u043D\u044B\u0435", active: this.filter === "active" },
-        { key: "mine", label: "\u041C\u043E\u0438", active: this.filter === "mine" },
-        { key: "finished", label: "\u0417\u0430\u0432\u0435\u0440\u0448\u0451\u043D\u043D\u044B\u0435", active: this.filter === "finished" },
-        { key: "archived", label: "\u0410\u0440\u0445\u0438\u0432", active: this.filter === "archived" },
-        { key: "all", label: "\u0412\u0441\u0435", active: this.filter === "all" }
+        { key: "active", label: localizeText("FCM.Lobby.FilterActive"), active: this.filter === "active" },
+        { key: "mine", label: localizeText("FCM.Lobby.FilterMine"), active: this.filter === "mine" },
+        { key: "finished", label: localizeText("FCM.Lobby.FilterFinished"), active: this.filter === "finished" },
+        { key: "archived", label: localizeText("FCM.Lobby.FilterArchived"), active: this.filter === "archived" },
+        { key: "all", label: localizeText("FCM.Lobby.FilterAll"), active: this.filter === "all" }
       ]
     };
   }
@@ -8462,12 +8500,12 @@ var ChessLobbyApp = class extends BaseApplication {
     }
   }
   #statusText(chessGame) {
-    if (chessGame.status === GAME_STATUS.ARCHIVED) return "\u0410\u0440\u0445\u0438\u0432";
-    if (chessGame.status === GAME_STATUS.FINISHED) return chessGame.resultText || "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0430";
-    if (chessGame.checkMate) return "\u041C\u0430\u0442";
-    if (chessGame.staleMate) return "\u041F\u0430\u0442";
-    if (chessGame.check) return "\u0428\u0430\u0445";
-    return `\u0425\u043E\u0434: ${chessGame.turn === "white" ? "\u0431\u0435\u043B\u044B\u0435" : "\u0447\u0451\u0440\u043D\u044B\u0435"}`;
+    if (chessGame.status === GAME_STATUS.ARCHIVED) return localizeText("FCM.Status.Archived");
+    if (chessGame.status === GAME_STATUS.FINISHED) return chessGame.resultText || localizeText("FCM.Status.Finished");
+    if (chessGame.checkMate) return localizeText("FCM.Status.Checkmate");
+    if (chessGame.staleMate) return localizeText("FCM.Status.Stalemate");
+    if (chessGame.check) return localizeText("FCM.Status.Check");
+    return formatText("FCM.Status.Turn", { color: colorLabel(chessGame.turn).toLocaleLowerCase(game.i18n.lang || undefined) });
   }
   #clockText(chessGame) {
     const snapshot = ChessClockService.snapshot(chessGame);
