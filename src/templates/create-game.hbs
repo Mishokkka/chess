@@ -1,64 +1,64 @@
 <form class="fcm-form">
   {{#unless canCreate}}
-    <div class="fcm-warning">Создание партий ограничено настройками модуля. Попросите ГМа создать партию.</div>
+    <div class="fcm-warning">{{localize "FCM.Create.PermissionWarning"}}</div>
   {{/unless}}
 
   <div class="form-group">
-    <label>Название</label>
-    <input type="text" name="title" value="{{title}}" autocomplete="off" maxlength="120" {{#unless canCreate}}disabled{{/unless}}>
+    <label for="fcm-create-title">{{localize "FCM.Create.TitleLabel"}}</label>
+    <input id="fcm-create-title" type="text" name="title" value="{{title}}" autocomplete="off" maxlength="120" {{#unless canCreate}}disabled{{/unless}}>
   </div>
 
   <div class="form-group fcm-slot-config">
-    <label>Белые</label>
+    <label for="fcm-create-white-user">{{localize "FCM.Common.White"}}</label>
     <div class="fcm-slot-config__controls">
-      <select name="whiteUserId" {{#unless canCreate}}disabled{{/unless}}>
-        <option value="{{aiUserId}}">Компьютер</option>
+      <select id="fcm-create-white-user" name="whiteUserId" {{#unless canCreate}}disabled{{/unless}}>
+        <option value="{{aiUserId}}">{{localize "FCM.Common.Computer"}}</option>
         {{#each users}}
           <option value="{{id}}" {{#if selectedWhite}}selected{{/if}}>{{name}}</option>
         {{/each}}
       </select>
-      <input type="text" name="whiteDisplayName" value="" autocomplete="off" maxlength="80" placeholder="Имя за белых" {{#unless canCreate}}disabled{{/unless}}>
+      <input id="fcm-create-white-name" type="text" name="whiteDisplayName" value="{{whiteDisplayName}}" autocomplete="off" maxlength="80" placeholder="{{localize 'FCM.Create.WhiteNamePlaceholder'}}" aria-label="{{localize 'FCM.Create.WhiteNamePlaceholder'}}" {{#unless canCreate}}disabled{{/unless}}>
     </div>
   </div>
 
   <div class="form-group fcm-slot-config">
-    <label>Чёрные</label>
+    <label for="fcm-create-black-user">{{localize "FCM.Common.Black"}}</label>
     <div class="fcm-slot-config__controls">
-      <select name="blackUserId" {{#unless canCreate}}disabled{{/unless}}>
-        <option value="{{aiUserId}}">Компьютер</option>
+      <select id="fcm-create-black-user" name="blackUserId" {{#unless canCreate}}disabled{{/unless}}>
+        <option value="{{aiUserId}}">{{localize "FCM.Common.Computer"}}</option>
         {{#each users}}
           <option value="{{id}}" {{#if selectedBlack}}selected{{/if}}>{{name}}</option>
         {{/each}}
       </select>
-      <input type="text" name="blackDisplayName" value="" autocomplete="off" maxlength="80" placeholder="Имя за чёрных" {{#unless canCreate}}disabled{{/unless}}>
+      <input id="fcm-create-black-name" type="text" name="blackDisplayName" value="{{blackDisplayName}}" autocomplete="off" maxlength="80" placeholder="{{localize 'FCM.Create.BlackNamePlaceholder'}}" aria-label="{{localize 'FCM.Create.BlackNamePlaceholder'}}" {{#unless canCreate}}disabled{{/unless}}>
     </div>
   </div>
 
   <div class="form-group fcm-ai-config">
-    <label>Компьютер</label>
+    <label for="fcm-create-ai-level">{{localize "FCM.Common.Computer"}}</label>
     <div class="fcm-ai-config__controls">
-      <label class="fcm-mini-field">
-        <span>Уровень</span>
-        <select name="aiLevel" {{#unless canCreate}}disabled{{/unless}}>
+      <label class="fcm-mini-field" for="fcm-create-ai-level">
+        <span>{{localize "FCM.Create.AiLevel"}}</span>
+        <select id="fcm-create-ai-level" name="aiLevel" {{#unless canCreate}}disabled{{/unless}}>
           {{#each aiLevels}}
             <option value="{{level}}" {{#if selected}}selected{{/if}}>{{level}}</option>
           {{/each}}
         </select>
       </label>
-      <label class="fcm-mini-field">
-        <span>От, сек.</span>
-        <input type="number" name="aiDelayMinSeconds" value="{{defaultAiDelayMinSeconds}}" min="0" max="600" step="0.1" {{#unless canCreate}}disabled{{/unless}}>
+      <label class="fcm-mini-field" for="fcm-create-ai-delay-min">
+        <span>{{localize "FCM.Create.AiDelayMinSeconds"}}</span>
+        <input id="fcm-create-ai-delay-min" type="number" name="aiDelayMinSeconds" value="{{defaultAiDelayMinSeconds}}" min="0" max="600" step="0.1" {{#unless canCreate}}disabled{{/unless}}>
       </label>
-      <label class="fcm-mini-field">
-        <span>До, сек.</span>
-        <input type="number" name="aiDelayMaxSeconds" value="{{defaultAiDelayMaxSeconds}}" min="0" max="600" step="0.1" {{#unless canCreate}}disabled{{/unless}}>
+      <label class="fcm-mini-field" for="fcm-create-ai-delay-max">
+        <span>{{localize "FCM.Create.AiDelayMaxSeconds"}}</span>
+        <input id="fcm-create-ai-delay-max" type="number" name="aiDelayMaxSeconds" value="{{defaultAiDelayMaxSeconds}}" min="0" max="600" step="0.1" {{#unless canCreate}}disabled{{/unless}}>
       </label>
     </div>
   </div>
 
   <div class="form-group fcm-clock-preset-field">
-    <label>Контроль времени</label>
-    <select name="clockPreset" {{#unless canCreate}}disabled{{/unless}}>
+    <label for="fcm-create-clock-preset">{{localize "FCM.Create.TimeControl"}}</label>
+    <select id="fcm-create-clock-preset" name="clockPreset" {{#unless canCreate}}disabled{{/unless}}>
       {{#each clockPresets}}
         <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
       {{/each}}
@@ -67,27 +67,27 @@
 
   <div class="fcm-inline-fields fcm-clock-custom-fields" hidden>
     <div class="form-group">
-      <label>Свои минуты</label>
-      <input type="number" name="clockMinutes" value="10" min="1" max="1440" step="1" {{#unless canCreate}}disabled{{/unless}}>
+      <label for="fcm-create-clock-minutes">{{localize "FCM.Create.CustomMinutes"}}</label>
+      <input id="fcm-create-clock-minutes" type="number" name="clockMinutes" value="{{clockMinutes}}" min="1" max="1440" step="1" disabled>
     </div>
     <div class="form-group">
-      <label>Инкремент, сек.</label>
-      <input type="number" name="clockIncrementSeconds" value="0" min="0" max="3600" step="1" {{#unless canCreate}}disabled{{/unless}}>
+      <label for="fcm-create-clock-increment">{{localize "FCM.Create.IncrementSeconds"}}</label>
+      <input id="fcm-create-clock-increment" type="number" name="clockIncrementSeconds" value="{{clockIncrementSeconds}}" min="0" max="3600" step="1" disabled>
     </div>
   </div>
 
   <div class="form-group">
-    <label>Стартовый FEN</label>
-    <input type="text" name="startFen" value="" autocomplete="off" maxlength="200" placeholder="Необязательно. Пусто = стандартная позиция." {{#unless canCreate}}disabled{{/unless}}>
+    <label for="fcm-create-start-fen">{{localize "FCM.Create.StartFen"}}</label>
+    <input id="fcm-create-start-fen" type="text" name="startFen" value="{{startFen}}" autocomplete="off" maxlength="200" placeholder="{{localize 'FCM.Create.StartFenPlaceholder'}}" {{#unless canCreate}}disabled{{/unless}}>
   </div>
 
-  <label class="fcm-checkbox-line">
-    <input type="checkbox" name="allowSpectators" {{#if allowSpectatorsDefault}}checked{{/if}} {{#unless canCreate}}disabled{{/unless}}>
-    <span>Разрешить наблюдателей</span>
+  <label class="fcm-checkbox-line" for="fcm-create-spectators">
+    <input id="fcm-create-spectators" type="checkbox" name="allowSpectators" {{#if allowSpectatorsDefault}}checked{{/if}} {{#unless canCreate}}disabled{{/unless}}>
+    <span>{{localize "FCM.Create.AllowSpectators"}}</span>
   </label>
 
   <footer class="fcm-form-actions">
-    <button type="button" data-action="cancel">Отмена</button>
-    <button type="submit" {{#unless canCreate}}disabled{{/unless}}><i class="fa-solid fa-chess-knight"></i> Создать</button>
+    <button type="button" data-action="cancel">{{localize "FCM.Common.Cancel"}}</button>
+    <button type="submit" {{#unless canCreate}}disabled{{/unless}}><i class="fa-solid fa-chess-knight" aria-hidden="true"></i> {{localize "FCM.Common.Create"}}</button>
   </footer>
 </form>

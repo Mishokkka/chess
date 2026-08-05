@@ -2,7 +2,7 @@
   "id": "fbl-chess-minigame",
   "title": "Шахматная миниигра",
   "description": "Сетевая шахматная миниигра для Foundry VTT v13 с постоянными партиями, часами, ИИ и синхронизацией через socketlib.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "compatibility": {
     "minimum": "13",
     "verified": "13.351",
@@ -21,12 +21,17 @@
   ],
   "languages": [
     {
+      "lang": "en",
+      "name": "English",
+      "path": "src/lang/en.json"
+    },
+    {
       "lang": "ru",
       "name": "Русский",
       "path": "src/lang/ru.json"
     }
   ],
-  "license": "MIT",
+  "license": "LICENSE",
   "relationships": {
     "requires": [
       {
