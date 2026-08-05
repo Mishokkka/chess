@@ -1,0 +1,11 @@
+<form class="fcm-form fcm-fen-dialog-form">
+  <p class="fcm-help">Заменяет текущую позицию по FEN. Использовать только для ремонта партии или ручной постановки.</p>
+  <div class="form-group">
+    <label>FEN</label>
+    <textarea name="fen" data-fen-input autocomplete="off" maxlength="200">{{currentFen}}</textarea>
+  </div>
+  <footer class="fcm-form-actions">
+    <button type="button" data-action="cancel">Отмена</button>
+    <button type="submit"><i class="fa-solid fa-wrench"></i> Применить</button>
+  </footer>
+</form>

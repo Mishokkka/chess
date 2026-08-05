@@ -1,0 +1,27 @@
+<form class="fcm-form fcm-piece-images-form">
+  {{#unless isGm}}
+    <div class="fcm-warning">Настраивать изображения фигур может только ГМ.</div>
+  {{/unless}}
+
+  <p class="fcm-help">Путь к изображению сохраняется в настройках мира. Все клиенты видят один набор. На доске картинка принудительно вписывается в квадрат 90% от клетки через contain.</p>
+
+  <div class="fcm-piece-image-grid">
+    {{#each rows}}
+      <div class="fcm-piece-image-row">
+        <div class="fcm-piece-image-preview" data-piece-preview="{{piece}}">{{{preview}}}</div>
+        <label for="fcm-piece-image-{{piece}}">{{label}}</label>
+        <input id="fcm-piece-image-{{piece}}" type="text" name="{{piece}}" value="{{path}}" data-piece-image-input="{{piece}}" autocomplete="off" placeholder="modules/.../piece.webp" {{#unless ../isGm}}disabled{{/unless}}>
+        <div class="fcm-piece-image-actions">
+          <button type="button" data-browse-piece="{{piece}}" title="Выбрать файл" {{#unless ../isGm}}disabled{{/unless}}><i class="fa-solid fa-folder-open"></i></button>
+          <button type="button" data-clear-piece="{{piece}}" title="Очистить" {{#unless ../isGm}}disabled{{/unless}}><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <footer class="fcm-form-actions">
+    <button type="button" data-action="reset" {{#unless isGm}}disabled{{/unless}}>Сбросить</button>
+    <button type="button" data-action="close">Закрыть</button>
+    <button type="submit" {{#unless isGm}}disabled{{/unless}}><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
+  </footer>
+</form>

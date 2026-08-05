@@ -1,0 +1,40 @@
+{
+  "id": "fbl-chess-minigame",
+  "title": "Шахматная миниигра",
+  "description": "Сетевая шахматная миниигра для Foundry VTT v13 с постоянными партиями, часами, ИИ и синхронизацией через socketlib.",
+  "version": "1.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.351",
+    "maximum": "13"
+  },
+  "authors": [
+    {
+      "name": "Хозяин"
+    }
+  ],
+  "esmodules": [
+    "dist/fbl-chess-minigame.js"
+  ],
+  "styles": [
+    "src/styles/chess.css"
+  ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "src/lang/ru.json"
+    }
+  ],
+  "license": "MIT",
+  "relationships": {
+    "requires": [
+      {
+        "id": "socketlib",
+        "type": "module",
+        "manifest": "https://github.com/farling42/foundryvtt-socketlib/releases/latest/download/module.json"
+      }
+    ]
+  },
+  "socket": true
+}

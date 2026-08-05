@@ -1,0 +1,62 @@
+<section class="fcm-lobby">
+  {{#if authorityWarning}}
+    <div class="fcm-warning">{{authorityWarning}}</div>
+  {{/if}}
+
+  <header class="fcm-toolbar">
+    <div class="fcm-filter-group">
+      {{#each filters}}
+        <button type="button" class="fcm-filter {{#if active}}is-active{{/if}}" data-filter="{{key}}">{{label}}</button>
+      {{/each}}
+    </div>
+    <div class="fcm-toolbar-actions">
+      <button type="button" data-action="refresh"><i class="fa-solid fa-rotate"></i> Обновить</button>
+      {{#if canImport}}<button type="button" data-action="import-json"><i class="fa-solid fa-file-import"></i> Импорт JSON</button>{{/if}}
+      {{#if canCreate}}
+        <button type="button" data-action="create"><i class="fa-solid fa-plus"></i> Новая партия</button>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#if hasGames}}
+    <div class="fcm-games">
+      {{#each games}}
+        <article class="fcm-game-card {{#if isMine}}is-mine{{/if}}">
+          <div class="fcm-game-card__main">
+            <h3>{{title}}</h3>
+            <div class="fcm-game-card__players">
+              <span><strong>Белые:</strong> {{whiteName}}</span>
+              <span><strong>Чёрные:</strong> {{blackName}}</span>
+            </div>
+            <div class="fcm-game-card__meta">
+              <span>{{statusText}}</span>
+              <span>{{modeText}}</span>
+              {{#if clockText}}<span>{{clockText}}</span>{{/if}}
+              <span>Обновлено: {{updatedLabel}}</span>
+              <span>Ходов: {{history.length}}</span>
+            </div>
+          </div>
+          <div class="fcm-game-card__actions">
+            <button type="button" data-open-game="{{id}}"><i class="fa-solid fa-up-right-from-square"></i> Открыть</button>
+            <button type="button" data-export-game="{{id}}" title="Скачать JSON"><i class="fa-solid fa-file-arrow-down"></i></button>
+            {{#if canRematch}}<button type="button" data-rematch-game="{{id}}"><i class="fa-solid fa-repeat"></i> Реванш</button>{{/if}}
+            {{#if canUnarchive}}
+              <button type="button" data-unarchive-game="{{id}}"><i class="fa-solid fa-box-open"></i> Вернуть</button>
+            {{else}}
+              {{#if canArchive}}
+                <button type="button" data-archive-game="{{id}}"><i class="fa-solid fa-box-archive"></i> Архив</button>
+              {{/if}}
+            {{/if}}
+            {{#if canDelete}}
+              <button type="button" data-delete-game="{{id}}"><i class="fa-solid fa-trash"></i></button>
+            {{/if}}
+          </div>
+        </article>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="fcm-empty">
+      <p>Нет партий для выбранного фильтра.</p>
+    </div>
+  {{/if}}
+</section>

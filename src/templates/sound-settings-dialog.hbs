@@ -1,0 +1,41 @@
+<form class="fcm-form fcm-sound-settings-form">
+  {{#unless isGm}}
+    <div class="fcm-warning">Настраивать звуки может только ГМ.</div>
+  {{/unless}}
+
+  <p class="fcm-help">Пути сохраняются в настройках мира. Пустой путь использует стандартный звук модуля. Все клиенты слышат один набор.</p>
+
+  <div class="fcm-sound-master-row">
+    <label class="fcm-checkbox-line">
+      <input type="checkbox" name="enabled" {{#if enabled}}checked{{/if}} {{#unless isGm}}disabled{{/unless}}>
+      Включить звуки шахмат
+    </label>
+    <label class="fcm-sound-volume">
+      <span>Громкость: <strong data-volume-label>{{volumePercent}}%</strong></span>
+      <input type="range" name="volume" min="0" max="100" step="1" value="{{volumePercent}}" {{#unless isGm}}disabled{{/unless}}>
+    </label>
+  </div>
+
+  <div class="fcm-sound-grid">
+    {{#each rows}}
+      <div class="fcm-sound-row">
+        <label class="fcm-checkbox-line fcm-sound-enabled">
+          <input type="checkbox" name="{{key}}.enabled" {{#if enabled}}checked{{/if}} {{#unless ../isGm}}disabled{{/unless}}>
+          {{label}}
+        </label>
+        <input type="text" name="{{key}}.path" value="{{path}}" autocomplete="off" placeholder="{{defaultPath}}" {{#unless ../isGm}}disabled{{/unless}}>
+        <div class="fcm-sound-actions">
+          <button type="button" data-test-sound="{{key}}" title="Проверить звук"><i class="fa-solid fa-play"></i></button>
+          <button type="button" data-browse-sound="{{key}}" title="Выбрать файл" {{#unless ../isGm}}disabled{{/unless}}><i class="fa-solid fa-folder-open"></i></button>
+          <button type="button" data-clear-sound="{{key}}" title="Очистить" {{#unless ../isGm}}disabled{{/unless}}><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <footer class="fcm-form-actions">
+    <button type="button" data-action="reset" {{#unless isGm}}disabled{{/unless}}>Сбросить</button>
+    <button type="button" data-action="close">Закрыть</button>
+    <button type="submit" {{#unless isGm}}disabled{{/unless}}><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
+  </footer>
+</form>
