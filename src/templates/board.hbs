@@ -1,0 +1,194 @@
+{{#if missing}}
+  <section class="fcm-empty"><p>Партия не найдена.</p></section>
+{{else}}
+<section class="fcm-board-layout {{boardThemeClass}} {{#if review.active}}is-reviewing-history{{/if}}">
+  <div class="fcm-board-zone">
+    {{#if authorityWarning}}
+      <div class="fcm-warning">{{authorityWarning}}</div>
+    {{/if}}
+
+    <div class="fcm-board-status" aria-live="polite">{{statusText}}</div>
+    <div class="fcm-board-captures fcm-board-captures-top {{boardCaptures.top.colorClass}}">
+      <span>{{boardCaptures.top.label}}</span>
+      <div class="fcm-board-captures-list">
+        {{#if boardCaptures.top.hasAny}}
+          {{#each boardCaptures.top.pieces}}<b class="{{colorClass}}">{{{svg}}}</b>{{/each}}
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="fcm-board" data-board data-flipped="{{board.flipped}}">
+      {{#each board.cells}}
+        <button type="button" class="fcm-square {{classes}}" data-square="{{square}}" title="{{title}}" aria-label="{{ariaLabel}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">
+          <span class="fcm-coord fcm-coord-rank">{{coordRank}}</span>
+          {{#if pieceSvg}}{{{pieceSvg}}}{{/if}}
+          {{#if premoveNumbers}}<span class="fcm-premove-markers">{{#each premoveNumbers}}<b>{{this}}</b>{{/each}}</span>{{/if}}
+          <span class="fcm-coord fcm-coord-file">{{coordFile}}</span>
+        </button>
+      {{/each}}
+      <svg class="fcm-analysis-arrows" data-analysis-arrows viewBox="0 0 800 800" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="fcm-arrow-head" viewBox="0 0 30 30" refX="4" refY="15" markerWidth="30" markerHeight="30" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 4 5 L 28 15 L 4 25 z"></path>
+          </marker>
+        </defs>
+        <g data-arrow-lines>
+          {{#each board.arrows}}
+            <line class="{{#if preview}}is-preview{{/if}}" x1="{{x1}}" y1="{{y1}}" x2="{{x2}}" y2="{{y2}}" marker-end="url(#fcm-arrow-head)"></line>
+          {{/each}}
+        </g>
+      </svg>
+    </div>
+
+    <div class="fcm-history-controls {{#if review.active}}is-active{{/if}}" data-history-controls>
+      <button type="button" class="fcm-history-nav-button" data-action="history-back" title="Предыдущая позиция" {{#unless review.canBack}}disabled{{/unless}}>
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <button type="button" class="fcm-history-nav-button" data-action="history-forward" title="Следующая позиция" {{#unless review.canForward}}disabled{{/unless}}>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+      <button type="button" class="fcm-history-return-button {{#if review.returnAttention}}is-attention{{/if}}" data-action="history-return" title="Вернуться к текущей позиции" {{#unless review.canReturn}}disabled{{/unless}}>
+        <i class="fa-solid fa-location-crosshairs"></i> Вернуться
+      </button>
+      <span class="fcm-history-position-label">{{review.label}}</span>
+    </div>
+
+    <div class="fcm-board-captures fcm-board-captures-bottom {{boardCaptures.bottom.colorClass}}">
+      <span>{{boardCaptures.bottom.label}}</span>
+      <div class="fcm-board-captures-list">
+        {{#if boardCaptures.bottom.hasAny}}
+          {{#each boardCaptures.bottom.pieces}}<b class="{{colorClass}}">{{{svg}}}</b>{{/each}}
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <aside class="fcm-side-panel">
+    {{#if clock.enabled}}
+      <section class="fcm-clock-strip {{#if clock.whiteActive}}is-white-active{{/if}} {{#if clock.blackActive}}is-black-active{{/if}} {{#if clock.whiteCritical}}is-white-critical{{/if}} {{#if clock.blackCritical}}is-black-critical{{/if}} {{#if clock.paused}}is-paused{{/if}}"
+        data-clock-panel
+        data-white-ms="{{clock.whiteRawMs}}"
+        data-black-ms="{{clock.blackRawMs}}"
+        data-started-at="{{clock.startedAt}}"
+        data-turn="{{clock.turn}}"
+        data-running="{{clock.running}}">
+        <div class="fcm-clock-line">
+          <div class="fcm-clock fcm-clock-white {{#if clock.whiteActive}}is-active{{/if}}">
+            <span class="fcm-clock-label">Белые</span>
+            <strong data-clock-white>{{clock.whiteLabel}}</strong>
+          </div>
+          <div class="fcm-clock fcm-clock-black {{#if clock.blackActive}}is-active{{/if}}">
+            <span class="fcm-clock-label">Чёрные</span>
+            <strong data-clock-black>{{clock.blackLabel}}</strong>
+          </div>
+          <small>+{{clock.incrementLabel}}</small>
+        </div>
+        {{#if clock.paused}}<p class="fcm-clock-note">Пауза.</p>{{/if}}
+      </section>
+    {{/if}}
+
+    <div class="fcm-side-scroll">
+      <section class="fcm-panel-block fcm-collapsible-panel {{#if collapsed.game}}is-collapsed{{/if}}" data-panel="game">
+        <div class="fcm-panel-title-row">
+          <h3>Партия</h3>
+          <button type="button" class="fcm-icon-button fcm-panel-toggle" data-panel-toggle="game" title="Свернуть/развернуть"><i class="fa-solid fa-chevron-up"></i></button>
+        </div>
+        {{#unless collapsed.game}}
+          <div class="fcm-panel-content">
+            <dl class="fcm-state-list">
+              <dt>Белые</dt><dd>{{whiteName}}</dd>
+              <dt>Чёрные</dt><dd>{{blackName}}</dd>
+              <dt>Режим</dt><dd>{{modeText}}</dd>
+              {{#if aiText}}<dt>Компьютер</dt><dd>{{aiText}}</dd>{{/if}}
+              <dt>Ход</dt><dd>{{turnName}}</dd>
+              <dt>Ревизия</dt><dd>{{chessGame.revision}}</dd>
+              <dt>FEN</dt><dd class="fcm-fen">{{chessGame.fen}}</dd>
+            </dl>
+          </div>
+        {{/unless}}
+      </section>
+
+      {{#if chessGame.drawOffer}}
+        <section class="fcm-panel-block fcm-draw-offer fcm-collapsible-panel {{#if collapsed.draw}}is-collapsed{{/if}}" data-panel="draw">
+          <div class="fcm-panel-title-row">
+            <h3>Предложена ничья</h3>
+            <button type="button" class="fcm-icon-button fcm-panel-toggle" data-panel-toggle="draw" title="Свернуть/развернуть"><i class="fa-solid fa-chevron-up"></i></button>
+          </div>
+          {{#unless collapsed.draw}}
+            <div class="fcm-panel-content">
+              {{#if canAcceptDraw}}
+                <div class="fcm-action-row">
+                  <button type="button" data-action="accept-draw">Принять</button>
+                  <button type="button" data-action="decline-draw">Отклонить</button>
+                </div>
+              {{else}}
+                <p>Ожидание ответа второго игрока.</p>
+              {{/if}}
+            </div>
+          {{/unless}}
+        </section>
+      {{/if}}
+
+      <section class="fcm-panel-block fcm-collapsible-panel {{#if collapsed.actions}}is-collapsed{{/if}}" data-panel="actions">
+        <div class="fcm-panel-title-row">
+          <h3>Действия</h3>
+          <button type="button" class="fcm-icon-button fcm-panel-toggle" data-panel-toggle="actions" title="Свернуть/развернуть"><i class="fa-solid fa-chevron-up"></i></button>
+        </div>
+        {{#unless collapsed.actions}}
+          <div class="fcm-panel-content">
+            <div class="fcm-action-grid">
+              {{#if canResign}}<button type="button" data-action="resign">Сдаться</button>{{/if}}
+              {{#if canOfferDraw}}<button type="button" data-action="offer-draw">Предложить ничью</button>{{/if}}
+              {{#if canPauseClock}}<button type="button" data-action="pause-clock"><i class="fa-solid fa-pause"></i> Пауза часов</button>{{/if}}
+              {{#if canResumeClock}}<button type="button" data-action="resume-clock"><i class="fa-solid fa-play"></i> Пустить часы</button>{{/if}}
+              {{#if canForceAiMove}}<button type="button" data-action="force-ai-move"><i class="fa-solid fa-robot"></i> Ход компьютера</button>{{/if}}
+              {{#if canUndoMove}}<button type="button" data-action="undo-last-move"><i class="fa-solid fa-rotate-left"></i> Отменить ход</button>{{/if}}
+              {{#if hasLocalPlans}}<button type="button" data-action="clear-local-plans"><i class="fa-solid fa-eraser"></i> Очистить пометки</button>{{/if}}
+              {{#if canRematch}}<button type="button" data-action="rematch-game"><i class="fa-solid fa-repeat"></i> Реванш</button>{{/if}}
+            </div>
+          </div>
+        {{/unless}}
+      </section>
+
+      <section class="fcm-panel-block fcm-history-block fcm-collapsible-panel {{#if collapsed.history}}is-collapsed{{/if}}" data-panel="history">
+        <div class="fcm-panel-title-row">
+          <h3>Ходы</h3>
+          <div class="fcm-panel-title-actions">
+            {{#if historyRows.length}}<button type="button" class="fcm-icon-button" data-action="copy-pgn" title="Скопировать PGN"><i class="fa-regular fa-copy"></i></button>{{/if}}
+            {{#if historyRows.length}}<button type="button" class="fcm-icon-button" data-action="download-pgn" title="Скачать PGN"><i class="fa-solid fa-file-arrow-down"></i></button>{{/if}}
+            <button type="button" class="fcm-icon-button fcm-panel-toggle" data-panel-toggle="history" title="Свернуть/развернуть"><i class="fa-solid fa-chevron-up"></i></button>
+          </div>
+        </div>
+        {{#unless collapsed.history}}
+          <div class="fcm-panel-content">
+            {{#if historyRows.length}}
+              <div class="fcm-history-list">
+                {{#each historyRows}}
+                  {{#if manual}}
+                    <div class="fcm-history-manual-row">
+                      <span>•</span>
+                      <div>{{text}} <small>{{userName}}</small></div>
+                    </div>
+                  {{else}}
+                    <div class="fcm-history-row {{#if latest}}is-latest{{/if}}">
+                      <div class="fcm-history-number">{{moveNumber}}.</div>
+                      <div class="fcm-history-move {{#if white.latest}}is-latest-move{{/if}}">
+                        {{#if white}}<strong>{{white.text}}</strong><small>{{white.userName}}</small>{{else}}<span class="fcm-history-empty">—</span>{{/if}}
+                      </div>
+                      <div class="fcm-history-move {{#if black.latest}}is-latest-move{{/if}}">
+                        {{#if black}}<strong>{{black.text}}</strong><small>{{black.userName}}</small>{{else}}<span class="fcm-history-empty">—</span>{{/if}}
+                      </div>
+                    </div>
+                  {{/if}}
+                {{/each}}
+              </div>
+            {{else}}
+              <p>Ходов пока нет.</p>
+            {{/if}}
+          </div>
+        {{/unless}}
+      </section>
+    </div>
+  </aside>
+</section>
+{{/if}}
